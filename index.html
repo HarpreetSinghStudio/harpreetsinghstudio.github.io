@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<title>Harpreet Singh | 2D AutoCAD drafting for interior designers</title>
+<meta name="description" content="Harpreet Singh makes detailed AutoCAD working drawings for interior designers and architects. Your style, your title block, any city. Get a free draft sheet.">
+<meta name="author" content="Harpreet Singh">
+<meta property="og:title" content="Harpreet Singh, 2D drafting for interior designers">
+<meta property="og:description" content="AutoCAD working drawings in your style, with your title block. Try the free room planner.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -50 424 424'%3E%3Crect x='-94' y='-50' width='424' height='424' rx='50' fill='%23fff'/%3E%3Cpath d='M0 0H40.5V324H0zM195 0H236V324H195z' fill='%23111'/%3E%3Cpath d='M195 7A155 155 0 0 0 40 162H195A155 155 0 0 1 40 317' fill='none' stroke='%23C8102E' stroke-width='22'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1b1210);--ink:light-dark(#2a1410,#f7e9e3);--soft:light-dark(#6d4b43,#cfb0a6);
+--oxide:light-dark(#8f2b1d,#72200f);--plaster:light-dark(#f6ddd2,#33201a);--pea:light-dark(#00656f,#5cc6cd);--onpea:light-dark(#fff,#0c2326);
+--line:light-dark(#e3c5b9,#543a32);--teal:light-dark(#00606a,#07444b);
+--sheet:light-dark(#fff,#15100f);--cad:light-dark(#2a2523,#eee4df);--wall:light-dark(#c9c2be,#6b615d);--dim:light-dark(#2456a6,#8ab4f5);
+--red:light-dark(#cc1f1a,#ff6f66);--grn:light-dark(#11803b,#5fd487);--mag:light-dark(#b3189b,#f27be0);--yel:light-dark(#e0a100,#ffd34d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:600;font-stretch:88%;line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,3.7vw,48px)}h2{font-size:clamp(32px,3.8vw,46px)}h3{font-size:21px;font-weight:600;line-height:1.2}
+a{color:inherit}svg{display:block;width:100%;height:auto}svg text{font-family:"Anek Latin",system-ui,sans-serif}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.band>.lead{max-width:1240px;padding-right:max(0px,100% - 62ch)}
+.lead{max-width:62ch;margin-top:14px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 22px;border:0;border-radius:4px;font:600 17px/1.2 "Anek Latin",sans-serif;text-decoration:none;cursor:pointer;background:var(--pea);color:var(--onpea)}
+:focus-visible{outline:3px solid var(--pea);outline-offset:3px}
+
+.hero{background:var(--oxide);color:#fff;padding-block:0 clamp(28px,4vw,56px)}
+.hero :focus-visible{outline-color:#fff}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding-block:14px}
+nav b{margin-right:auto;font-size:20px;font-weight:600}
+nav a{text-decoration:none;display:flex;align-items:center;min-height:44px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.open{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,3.4vw,52px);align-items:center;padding-top:14px}
+.open p{margin:18px 0 26px;color:#ffe3d9;max-width:44ch}
+.open .btn{background:#fff;color:#6f1d10}
+.cmp{position:relative;border-radius:4px;overflow:hidden;background:var(--sheet);box-shadow:0 18px 40px #3a0c0466}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.bar{position:absolute;inset-block:0;width:4px;margin-left:-2px;background:var(--oxide);pointer-events:none}
+.bar i{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--oxide);border:3px solid #fff;display:grid;place-items:center}
+.bar svg{width:26px}.cmp input:focus-visible~.bar i{outline:3px solid var(--pea);outline-offset:2px}
+figcaption{margin-top:12px;font-size:15px;color:#ffe3d9}
+
+.c text{fill:var(--cad);font-size:20px;font-weight:500}.c .d{fill:var(--dim)}.c .r{fill:var(--red)}.c .g{fill:var(--grn)}
+.set{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);margin-top:34px!important;align-items:start}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{flex:1 1 auto;min-height:46px;padding:4px 16px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);font:500 16px "Anek Latin",sans-serif;cursor:pointer}
+.tabs [aria-pressed=true]{background:var(--oxide);border-color:var(--oxide);color:#fff}
+.list li{padding:13px 0;border-top:1px solid var(--line)}.list li:last-child{border-bottom:1px solid var(--line)}
+.list p{color:var(--soft);font-size:16px;line-height:1.4;margin-top:3px}
+.list .on h3{color:var(--pea)}
+
+.pl{background:var(--plaster)}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,52px) clamp(20px,3vw,40px);margin-top:34px!important}
+.rooms svg{border-radius:4px}.rooms h3{margin:16px 0 4px;font-size:24px}.rooms p{color:var(--soft);max-width:54ch}
+.rooms dl{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:12px}.rooms dt{font-size:15px;color:var(--soft)}.rooms dd{font-size:26px;font-weight:600;font-stretch:88%;line-height:1.1;color:var(--pea)}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px!important}
+.steps li{position:relative;padding:26px 22px 0 0;border-top:3px solid var(--oxide)}
+.steps li::before{content:"";position:absolute;top:-10px;left:0;width:3px;height:17px;background:var(--oxide);transform:rotate(45deg)}
+.steps p{margin-top:8px;font-size:16px;color:var(--soft)}.steps p+p{color:var(--ink)}
+
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 30px;margin-top:30px!important}.big div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.big dd{font-size:clamp(32px,3.6vw,46px);font-weight:600;font-stretch:88%;line-height:1.1;color:var(--pea)}.big dt{color:var(--soft)}
+.ab p{color:var(--ink)!important;max-width:62ch}.ab p+p{margin-top:14px}
+.rooms ul{margin-top:10px}.rooms li{padding:7px 0;border-top:1px solid var(--line)}
+.ask{background:var(--oxide);color:#fff}.ask :focus-visible{outline-color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,72px)}
+.two p,.two .rdy li{color:#ffe3d9}.two h3{margin:28px 0 8px}.rdy li{padding:9px 0;border-top:1px solid #ffffff40}
+form{background:var(--bg);color:var(--ink);border-radius:4px;padding:clamp(18px,2.6vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form :focus-visible{outline-color:var(--pea)!important}
+label{display:grid;gap:5px;font-size:15px;font-weight:500;align-content:start}.w{grid-column:1/-1}
+form input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink);font:16px "Anek Latin",sans-serif}
+textarea{resize:vertical}fieldset{border:0;margin:0;padding:0}legend{font-size:15px;font-weight:500;padding:0 0 5px}
+.chk{display:flex;flex-wrap:wrap;gap:0 20px}.chk label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:400}.chk input{width:20px;height:20px;accent-color:var(--pea)}
+.act{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}form .act p{color:var(--soft);font-size:15px}
+footer{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;padding:26px max(5vw,16px);font-size:15px;color:var(--soft)}
+.hero{overflow:hidden}.hero nav .btn{background:#fff;color:#6f1d10;min-height:44px;padding:4px 18px}.hero nav .btn:hover{text-decoration:none}
+.open{grid-template-columns:minmax(0,5fr) minmax(0,8fr);padding-top:0;gap:0 24px}.hero h1{font-size:clamp(36px,4.6vw,62px)}
+.stage{position:relative;margin-right:min(0px,(1240px - 90vw)/2)}#room{display:block;width:100%;height:clamp(340px,66vh,640px);cursor:grab;touch-action:pan-y}#room:active{cursor:grabbing}
+.mix{display:flex;align-items:center;gap:14px;max-width:520px;margin:0 auto;font-weight:500}.mix label{display:block;font-size:17px}
+.mix input,.x{flex:1;appearance:none;-webkit-appearance:none;height:44px;background:none;margin:0;cursor:pointer}
+.mix input::-webkit-slider-runnable-track{height:3px;background:#fff}.mix input::-moz-range-track{height:3px;background:#fff}
+.mix input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;border-radius:50%;background:#fff;border:8px solid var(--pea)}.mix input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:8px solid var(--pea)}
+.alt{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:5px}
+.tool{background:var(--teal);color:#fff}.tool .lead,.tool p{color:#d3eef0}.tool .sheet{border:0}.tool :focus-visible{outline-color:#fff}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pair fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}.pair legend{grid-column:1/-1}
+.pair fieldset label{display:flex;flex-direction:row-reverse;align-items:center;gap:6px}
+.pair input,.pair select{width:100%;min-height:48px;padding:8px 10px;border:0;border-radius:4px;background:var(--bg);color:var(--ink);font:500 17px "Anek Latin",sans-serif}
+#chk2{margin:22px 0}#chk2 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline;padding:11px 0;border-top:1px solid #ffffff45}#chk2 b{font-size:28px;font-weight:600;font-stretch:88%;line-height:1}#chk2 small{font-size:15px;color:#d3eef0}#chk2 i{font-style:normal;font-size:15px;font-weight:600;text-align:right}#chk2 .bad i{background:#fff;color:#8f2b1d;border-radius:3px;padding:1px 8px}
+.tool .btn{background:#fff;color:#00454c}.tool .two2{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.ctl p{margin-top:12px;font-size:15px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px}#code{width:100%;border:0;border-radius:4px;padding:10px;font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--sheet);color:var(--cad)}
+#rooms figure{margin-top:34px}#rooms figcaption{color:var(--soft)}.rooms{grid-template-columns:repeat(3,minmax(0,1fr))}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}#plan g{animation:wipe .9s ease-out}
+.logo{display:inline-flex;align-items:center;gap:14px;background:#fff;color:#111;border-radius:0 0 4px 4px;padding:14px 18px 12px;text-decoration:none}.hero nav{padding-top:0}.hero nav .logo{margin-right:auto}.hero nav .logo:hover{text-decoration:none}
+.logo .mk{width:auto;height:50px}.logo span{display:grid}.logo strong{font-size:23px;font-weight:600;line-height:1.15;white-space:nowrap}.logo small{font-size:14px;line-height:1.3;color:#444}.logo .ls{display:inline-block;width:auto;height:.72em;margin-right:.04em;vertical-align:-.05em}
+@media(max-width:600px){.hero .logo{gap:10px;padding:10px 12px 9px}.logo .mk{height:42px}.logo strong{font-size:19px}.logo small{font-size:13px}.hero nav .btn{padding:4px 13px;font-size:16px}}footer{align-items:center}footer .logo{border-radius:4px;padding:10px 14px 10px 0}:root[data-theme=dark] footer .logo{padding-left:14px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) footer .logo{padding-left:14px}}
+[hidden]{display:none!important}
+
+@media(max-width:900px){.open,.set,.two{grid-template-columns:minmax(0,1fr)}.open p{max-width:60ch;margin:14px 0 20px}.stage{margin-right:0}.hero nav{gap:0 clamp(12px,3.6vw,26px);font-size:16px}.hero nav .logo{order:-2}.hero nav .btn{order:-2}.hero nav::before{content:"";width:100%;order:-1}#room{height:clamp(300px,62vw,480px)}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:minmax(0,1fr);border-left:3px solid var(--oxide)}.steps li{border:0;padding:0 0 26px 24px}.steps li:last-child{padding-bottom:0}.steps li::before{top:3px;left:-3px}}
+@media(max-width:600px){.rooms,form,.big{grid-template-columns:minmax(0,1fr)}.plan text{font-size:27px}.plan .lg{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#plan g{animation:none}}
+</style></head><body>
+
+<header class="band hero" id="top">
+<nav aria-label="Main"><a class="logo" href="#top" aria-label="Harpreet Singh, 2D Interior Drafting"><svg class="mk" viewBox="0 0 236 324" aria-hidden="true"><path d="M0 0H40.5V324H0zM195 0H236V324H195z" fill="#111"/><path d="M195 7A155 155 0 0 0 40 162H195A155 155 0 0 1 40 317" fill="none" stroke="#C8102E" stroke-width="14"/></svg><span aria-hidden="true"><strong>Harpreet <svg class="ls" viewBox="0 0 182 324" aria-hidden="true"><path d="M162 20A142 142 0 0 0 20 162H162A142 142 0 0 1 20 304" fill="none" stroke="#C8102E" stroke-width="40"/></svg>ingh</strong><small>2D Interior Drafting</small></span></a><a href="#drawings">Drawings</a><a href="#rooms">Rooms</a><a href="#process">How it works</a><a href="#planner">Free planner</a><a class="btn" id="navwa" href="#enquire">WhatsApp me</a></nav>
+<div class="open">
+<div><h1>Design ready, but 2D drawings pending?</h1>
+<p>I make detailed AutoCAD working drawings for interior designers and architects, in your drawing style, with your title block and your name. I work remotely, for any city.</p>
+<div class="act"><a class="btn" href="#enquire">Get a free draft sheet</a><a class="alt" href="#planner">Try the free room planner</a></div></div>
+<div class="stage" id="stage3"><canvas id="room" role="img" aria-label="A furnished 3D bedroom that flattens into a dimensioned floor plan"></canvas>
+<div class="mix"><label for="morph">Your 3D view</label><input id="morph" type="range" min="0" max="100" value="0" aria-label="Turn the 3D room into a working drawing"><span>My drawing</span></div></div>
+</div></header>
+
+<main>
+<section class="band" id="drawings"><h2>A full working drawing set, room by room</h2>
+<p class="lead">Clear sizes and material notes that the carpenter, POP worker, electrician and plumber can follow. Switch this sample plan to see what each sheet adds.</p>
+<div class="set"><div><div class="tabs" id="tabs"></div><div class="sheet"><svg id="plan" class="c plan" viewBox="0 0 760 668" role="img"></svg></div></div>
+<ul class="list" id="list"></ul></div></section>
+
+<section class="band tool" id="planner"><h2>Free room planner for designers</h2>
+<p class="lead">Type a bedroom size. The plan draws itself with dimensions, checks the walking space, and gives you a script that draws the same room in AutoCAD.</p>
+<div class="set"><div class="sheet"><svg id="pp" class="c plan" viewBox="0 0 640 640" role="img" aria-label="Your bedroom plan"></svg></div>
+<div class="ctl"><div class="pair"><fieldset><legend>Bed wall</legend><label>ft<input id="wf" type="number" min="7" max="40" value="12"></label><label>in<input id="wi" type="number" min="0" max="11" value="0"></label></fieldset>
+<fieldset><legend>Other wall</legend><label>ft<input id="lf" type="number" min="7" max="40" value="14"></label><label>in<input id="li" type="number" min="0" max="11" value="0"></label></fieldset>
+<label>Bed<select id="bd"><option value="84,84">7'-0" x 7'-0"</option><option value="72,78" selected>King, 6'-0" x 6'-6"</option><option value="60,78">Queen, 5'-0" x 6'-6"</option><option value="36,78">Single, 3'-0" x 6'-6"</option></select></label>
+<label>Wardrobe, 2'-0" deep<select id="wd"><option value="0">None</option><option value="48">4'-0" long</option><option value="72" selected>6'-0" long</option><option value="96">8'-0" long</option></select></label></div>
+<ul id="chk2"></ul>
+<div class="act"><button class="btn" type="button" id="lsp">Copy AutoCAD script</button><a class="btn two2" id="roomwa">Get this room drawn free</a></div>
+<p id="lmsg" role="status">Paste the script in the AutoCAD command line, press Enter, then type HSROOM.</p>
+<details><summary>See the script</summary><textarea id="code" rows="9" readonly aria-label="AutoCAD script"></textarea></details>
+<p>A first layout to start from. Doors, windows, columns and beams are not included. Clearances are common thumb rules.</p></div></div></section>
+
+<section class="band pl" id="rooms"><h2>Rooms I draw</h2>
+<p class="lead">Order the full set or only the sheets you need. The pictures here are illustrations, not completed projects.</p>
+<figure><div class="cmp">
+<svg id="sec" viewBox="-24 0 1164 720" role="img" aria-label="One bedroom wall shown twice: a dimensioned section drawing on the left and the finished room on the right">
+<defs><clipPath id="cut"><rect id="cr" x="570" y="0" width="1140" height="720"/></clipPath>
+<linearGradient id="cove" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></linearGradient>
+<linearGradient id="teak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8693f"/><stop offset="1" stop-color="#965a34"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff0c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff0c4" stop-opacity="0"/></radialGradient></defs>
+<g class="c" fill="none" stroke="none">
+<g stroke="var(--cad)" stroke-width="2">
+<path fill="var(--wall)" d="M40 20H1100V40H40ZM40 640H1100V660H40Z"/><path d="M60 40V640M1080 40V640"/>
+<path stroke="var(--grn)" d="M60 100H1080M60 92H1080"/>
+<path stroke-width="3" d="M60 100H420V640H60ZM60 220H420M240 100V640"/>
+<path d="M66 100V640M414 100V640M234 220V640M246 220V640M60 226H420M60 620H420"/>
+<path d="M66 252H234M66 257H234M66 500H234M66 560H234M246 300H414M246 306H414M246 380H414M246 386H414M246 460H414M246 466H414M246 540H414M246 546H414"/>
+<path stroke-width="1.3" d="M90 257l-10 24v130h34V281l-10-24M130 257l-10 24v160h34V281l-10-24M172 257l-10 24v110h34V281l-10-24M60 100L240 220M240 100L60 220M240 100L420 220M420 100L240 220"/>
+<path stroke-width="3" d="M420 540H540V640H420ZM960 540H1080V640H960ZM540 400H960V640H540Z"/>
+<path d="M420 590H540M960 590H1080M540 520H960M540 580H960M540 628H960M645 400V520M750 400V520M855 400V520M480 100V380M1020 100V380"/>
+<path d="M458 420L468 380H492L502 420ZM998 420L1008 380H1032L1042 420Z" stroke="var(--yel)" stroke-width="3"/>
+<path fill="var(--sheet)" stroke="var(--red)" d="M506 478H534V502H506ZM966 478H994V502H966Z"/></g>
+<g stroke="var(--dim)" stroke-width="1.5"><path d="M60 690H1080M60 672V698M420 672V698M540 672V698M960 672V698M1080 672V698M1122 40V640M1112 40H1130M1112 100H1130M1112 640H1130M22 100V640M14 100H32M14 220H32M14 640H32"/>
+<path stroke-width="3" d="M53 697L67 683M413 697L427 683M533 697L547 683M953 697L967 683M1073 697L1087 683M15 107L29 93M15 227L29 213M15 647L29 633M1115 107L1129 93M1115 647L1129 633M1115 47L1129 33"/></g>
+<g text-anchor="middle"><g class="dd"><text class="d" x="240" y="682">6'-0"</text><text class="d" x="480" y="682">2'-0"</text><text class="d" x="750" y="682">7'-0"</text><text class="d" x="1020" y="682">2'-0"</text>
+<text class="d" transform="translate(16 430)rotate(-90)">7'-0"</text><text class="d" transform="translate(16 160)rotate(-90)">2'-0"</text><text class="d" transform="translate(1114 370)rotate(-90)">9'-0"</text></g>
+<g stroke="var(--sheet)" stroke-width="9" paint-order="stroke" stroke-linejoin="round"><text x="150" y="167">LOFT</text><text x="330" y="167">LOFT</text><text x="150" y="470">HANGER</text><text x="150" y="537">DRAWER</text><text x="150" y="597">DRAWER</text><text x="330" y="270">SHELF</text><text x="330" y="350">18MM PLY</text><text x="330" y="430">SHELF</text><text x="330" y="510">SHELF</text><text x="330" y="590">SHOES</text>
+<text class="r" x="486" y="466">S.B.B @ 2'-6"</text><text class="r" x="1006" y="466">S.B.C @ 2'-6"</text>
+<text class="g" x="750" y="76">FALSE CEILING, COVE LIGHT</text><text x="750" y="370">2" FOAM UPHOLSTERED HEADBOARD</text><text x="750" y="556">BED 7'-0" X 7'-0"</text><text x="750" y="610">12MM PLY BASE, HYDRAULIC LIFT</text></g></g></g>
+<g clip-path="url(#cut)"><g id="fin">
+<path fill="#5d190f" d="M-24 0H1140V720H-24Z"/><path fill="#f7ede6" d="M40 20H1100V100H40Z"/><path fill="#e9b9a5" d="M60 100H1080V640H60Z"/>
+<path fill="url(#cove)" d="M60 100H1080V270H60Z"/><path fill="#fff6e6" d="M60 92H1080V102H60Z"/>
+<path fill="#d49b85" d="M420 330H1080V336H420ZM420 336H424V640H420Z"/>
+<path fill="#7a4526" d="M420 108L436 122V640H420Z" opacity=".35"/>
+<path fill="url(#teak)" d="M60 102H420V640H60Z"/><path fill="#7a4526" d="M60 620H420V640H60Z"/>
+<path stroke="#6e3c20" stroke-width="3" d="M60 220H420M150 102V620M240 102V620M330 102V620"/>
+<path stroke="#c58a5e" stroke-width="2" d="M63 104V618M153 104V618M243 104V618M333 104V618M62 223H418"/>
+<path stroke="#b97c50" stroke-width="1.5" opacity=".7" fill="none" d="M90 230C96 340 84 460 92 616M182 230C176 380 190 480 180 616M272 230C280 330 266 500 274 616M364 230C358 390 372 470 362 616"/>
+<path stroke="#f0cf97" stroke-width="6" stroke-linecap="round" d="M140 380V470M160 380V470M320 380V470M340 380V470"/>
+<circle cx="480" cy="430" r="120" fill="url(#glow)"/><circle cx="1020" cy="430" r="120" fill="url(#glow)"/>
+<path stroke="#4a2a1c" stroke-width="2" d="M480 100V380M1020 100V380"/><path fill="#00656f" d="M458 420L468 380H492L502 420ZM998 420L1008 380H1032L1042 420Z"/><path fill="#fff3cf" d="M458 420H502L496 427H464ZM998 420H1042L1036 427H1004Z"/>
+<path fill="#c98f79" d="M548 408H972V640H548Z" opacity=".6"/>
+<path fill="#00656f" d="M540 410Q540 400 550 400H950Q960 400 960 410V640H540Z"/><path fill="#0b7a84" d="M544 404H640V520H544ZM650 404H745V520H650ZM755 404H850V520H755ZM860 404H956V520H860Z"/>
+<path fill="#8a5230" d="M540 580H960V632H540Z"/><path fill="#5e341c" d="M556 632H944V640H556Z"/>
+<path fill="#fbf4ee" d="M546 524Q546 514 556 514H944Q954 514 954 524V582H546Z"/>
+<path fill="#fff" d="M572 516Q568 466 590 466H718Q738 466 734 516ZM766 516Q762 466 784 466H912Q932 466 928 516Z"/><path fill="#ead9cf" d="M572 516Q571 502 573 492Q650 512 735 496L734 516ZM766 516Q765 502 767 492Q844 512 929 496L928 516Z"/>
+<path fill="#b23a26" d="M676 520Q672 480 690 480H810Q828 480 824 520Z"/><path stroke="#f0cf97" stroke-width="3" fill="none" d="M690 494H812M688 507H814"/>
+<path fill="#b23a26" d="M546 540H954V600Q850 608 750 600Q640 592 546 602Z"/><path fill="#8f2b1d" d="M546 586Q640 578 750 586Q850 594 954 586V600Q850 608 750 600Q640 592 546 602Z"/><path stroke="#f0cf97" stroke-width="3" d="M546 552H954"/>
+<path fill="#a8693f" d="M426 540H536V628H426ZM964 540H1076V628H964Z"/><path fill="#c58a5e" d="M424 536H538V544H424ZM962 536H1078V544H962Z"/><path stroke="#6e3c20" stroke-width="3" d="M426 588H536M964 588H1076"/><path fill="#f0cf97" d="M470 562H492V567H470ZM470 606H492V611H470ZM1010 562H1032V567H1010ZM1010 606H1032V611H1010Z"/>
+<path fill="#fbf4ee" d="M438 528H482V536H438Z"/><path fill="#00656f" d="M442 520H478V528H442Z"/>
+<path fill="#fbf4ee" d="M1036 536Q1028 510 1040 506H1056Q1068 510 1060 536Z"/><path fill="none" stroke="#3c7a45" stroke-width="4" stroke-linecap="round" d="M1048 506C1046 486 1036 476 1028 470M1048 506C1050 480 1058 470 1064 462M1048 506V460"/>
+<path fill="#fff" d="M508 480H532V500H508ZM968 480H992V500H968Z"/>
+<path fill="#8f2b1d" d="M40 640H1100V720H40Z"/><path fill="#a93a29" d="M40 640H1100V648H40Z"/><path fill="#742014" d="M60 648H420L440 664H60ZM540 648H960L984 666H550Z"/>
+</g></g></svg>
+<input id="reveal" type="range" min="4" max="96" value="52" aria-label="Slide between drawing and finished room"><span class="bar" id="bar"><i><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L3 13L9 19M17 7L23 13L17 19"/></svg></i></span></div>
+<figcaption>Drag across the wall: the section the carpenter works from, and the room your client gets.</figcaption></figure>
+<div class="rooms" id="cards"></div></section>
+
+<section class="band" id="process"><h2>How a project runs</h2>
+<dl class="big"><div><dt>for a full set, once I have all the details</dt><dd>3 to 5 days</dd></div><div><dt>included in our first project</dt><dd>3 revisions</dd></div><div><dt>to your messages</dt><dd>Same day reply</dd></div></dl>
+<ol class="steps" id="steps"></ol></section>
+
+<section class="band pl" id="about"><div class="two ab"><h2>I learnt this work on site first</h2><div>
+<p>I have worked in interiors since 2020. I began with site supervision, then moved to 2D plans and elevations, which I have been drawing for 3 to 4 years. So I know how a drawing is read and executed on site.</p>
+<p>I am based in Chandrapur, Maharashtra, and have also worked in Nagpur, Akola and Shegaon. Your project details stay private.</p></div></div></section>
+
+<section class="band ask" id="enquire"><div class="two"><div><h2>Send your project</h2>
+<p class="lead" style="color:#ffe3d9">Fill in what you know. The form turns it into a message you can send me on WhatsApp, where I will share my rate and work samples personally.</p>
+<h3>What I need to start</h3><ul class="rdy"><li>Plan with room sizes, or your furniture layout</li><li>3D views, or reference images</li><li>Ceiling height, lintel height and beam positions</li><li>One sample drawing in the style you like</li><li>Your title block</li></ul></div>
+<form id="f"><label>Your name<input id="nm" autocomplete="name"></label><label>Studio<input id="firm" autocomplete="organization"></label><label>Project city<input id="city"></label>
+<label>Project<select id="home"><option>Flat</option><option>House or villa</option><option>Single room</option><option>Commercial interior</option></select></label>
+<label class="w">What is ready<select id="stage"><option>Layout and 3D views ready</option><option>Layout ready, no 3D views yet</option><option>Site sizes only</option></select></label>
+<fieldset class="w"><legend>Drawings needed</legend><div class="chk" id="chk"></div></fieldset>
+<label>Carpet area in sq ft<input id="area" inputmode="numeric"></label><label>Your phone<input id="ph" type="tel" autocomplete="tel"></label>
+<label class="w">Anything else<textarea id="more" rows="3"></textarea></label>
+<label class="w">Your message<textarea id="out" rows="7" readonly></textarea></label>
+<div class="w act"><button class="btn" type="submit">Copy message</button><a class="btn" id="wa" hidden>Open in WhatsApp</a><p id="msg" role="status">Nothing is sent from this page until you send it.</p></div></form></div></section>
+</main>
+<footer><div class="logo" role="img" aria-label="Harpreet Singh, 2D Interior Drafting"><svg class="mk" viewBox="0 0 236 324" aria-hidden="true"><path d="M0 0H40.5V324H0zM195 0H236V324H195z" fill="#111"/><path d="M195 7A155 155 0 0 0 40 162H195A155 155 0 0 1 40 317" fill="none" stroke="#C8102E" stroke-width="14"/></svg><span aria-hidden="true"><strong>Harpreet <svg class="ls" viewBox="0 0 182 324" aria-hidden="true"><path d="M162 20A142 142 0 0 0 20 162H162A142 142 0 0 1 20 304" fill="none" stroke="#C8102E" stroke-width="40"/></svg>ingh</strong><small>2D Interior Drafting</small></span></div><span id="contact"></span></footer>
+
+<script>{
+/* ---- EDIT YOUR DETAILS HERE ---- */
+const STUDIO={whatsapp:"919225524034" /* e.g. 91 then 10 digits, no spaces */,phone:"+91 92255 24034",email:"",address:"Chandrapur, Maharashtra. Remote work for any city"};
+/* -------------------------------- */
+const $=i=>document.getElementById(i);
+const ct=[STUDIO.phone,STUDIO.email,STUDIO.address].filter(Boolean);if(ct.length)$('contact').textContent=ct.join('  ·  ');
+
+// hero slider
+const sec=$('sec'),rv=$('reveal'),small=matchMedia('(max-width:600px)');
+const slide=()=>{const w=small.matches?620:1164;sec.setAttribute('viewBox',`-24 0 ${w} 720`);const x=w*rv.value/100-24;$('cr').setAttribute('x',x);$('bar').style.left=rv.value+'%'};
+rv.addEventListener('input',slide);small.addEventListener('change',slide);slide();
+
+// plan: inches to drawing units
+const X=i=>84+i*3,Y=i=>72+i*3;
+const R=(x,y,w,h,a='')=>`<rect x="${X(x)}" y="${Y(y)}" width="${w*3}" height="${h*3}" ${a}/>`;
+const T=(x,y,t,c='',a='')=>`<text x="${X(x)}" y="${Y(y)}" class="${c}" text-anchor="middle" ${a}>${t}</text>`;
+const tick=(x,y)=>`<path stroke-width="3" d="M${x-6} ${y+6}L${x+6} ${y-6}"/>`;
+const H=(a,b,y,t)=>`<g stroke="var(--dim)" stroke-width="1.5"><path d="M${X(a)} ${Y(y)}H${X(b)}"/>${tick(X(a),Y(y))}${tick(X(b),Y(y))}</g>${T((a+b)/2,y-3,t,'d')}`;
+const V=(a,b,x,t)=>`<g stroke="var(--dim)" stroke-width="1.5"><path d="M${X(x)} ${Y(a)}V${Y(b)}"/>${tick(X(x),Y(a))}${tick(X(x),Y(b))}</g><text class="d" text-anchor="middle" transform="translate(${X(x)-9} ${Y((a+b)/2)})rotate(-90)">${t}</text>`;
+const shell=`<path fill="var(--wall)" stroke="var(--cad)" stroke-width="2" fill-rule="evenodd" d="M${X(-9)} ${Y(-9)}H${X(213)}V${Y(177)}H${X(-9)}ZM${X(0)} ${Y(0)}V${Y(168)}H${X(204)}V${Y(0)}Z"/>
+${R(-9.5,126,10,36,'fill="var(--sheet)"')}<path stroke="var(--cad)" stroke-width="2" d="M${X(-9)} ${Y(126)}H${X(0)}M${X(-9)} ${Y(162)}H${X(36)}M${X(0)} ${Y(126)}A108 108 0 0 1 ${X(36)} ${Y(162)}"/>
+${R(204,48,9,72,'fill="var(--sheet)" stroke="var(--cad)" stroke-width="2"')}<path stroke="var(--cad)" stroke-width="2" d="M${X(208.5)} ${Y(48)}V${Y(120)}"/>`;
+const furn=`<g stroke="var(--cad)" stroke-width="2.5">${R(0,0,72,24)}<path stroke-width="1.5" d="M${X(0)} ${Y(12)}H${X(72)}M${X(36)} ${Y(0)}V${Y(24)}${[6,14,22,30,42,50,58,66].map(i=>`M${X(i-2)} ${Y(5)}L${X(i+2)} ${Y(19)}`).join('')}"/>${R(72,0,24,18)}${R(180,0,24,18)}${R(96,0,84,84,'rx="6"')}
+<path d="M${X(96)} ${Y(5)}H${X(180)}M${X(96)} ${Y(34)}H${X(180)}M${X(96)} ${Y(44)}H${X(180)}"/>${R(101,9,34,18,'rx="9"')}${R(141,9,34,18,'rx="9"')}<circle cx="${X(84)}" cy="${Y(9)}" r="13"/><circle cx="${X(192)}" cy="${Y(9)}" r="13"/>${R(102,153,72,15)}${R(114,159,48,4,'fill="var(--cad)"')}</g>`;
+const lights=[[30,42],[78,42],[126,42],[174,42],[30,126],[78,126],[126,126],[174,126]];
+const lamp=([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="11" fill="var(--yel)" stroke="var(--cad)" stroke-width="2"/><path stroke="var(--cad)" stroke-width="1.5" d="M${X(x)-17} ${Y(y)}h34M${X(x)} ${Y(y)-17}v34"/>`;
+const fan=`<g stroke="var(--cad)" stroke-width="2"><circle cx="${X(102)}" cy="${Y(84)}" r="72" stroke-dasharray="9 6"/>${[0,120,240].map(a=>`<path fill="var(--sheet)" transform="rotate(${a} ${X(102)} ${Y(84)})" d="M${X(102)-6} ${Y(84)}l-5 -66q11 -8 22 0l-5 66z"/>`).join('')}<circle cx="${X(102)}" cy="${Y(84)}" r="12" fill="var(--cad)"/></g>`;
+const size=H(0,204,-14,`17'-0"`)+V(0,168,-14,`14'-0"`);
+const loop=(x1,y1,x2,y2,b)=>`<path d="M${X(x1)} ${Y(y1)}Q${X((x1+x2)/2)} ${Y((y1+y2)/2+b)} ${X(x2)} ${Y(y2)}"/>`;
+const sb=(x,y,t,tx,ty)=>`${R(x-4,y-4,8,8,'fill="var(--red)"')}<g stroke="var(--sheet)" stroke-width="8" paint-order="stroke" stroke-linejoin="round">${T(tx,ty,t,'r')}</g>`;
+const PLANS=[
+{n:'Furniture',on:[0],a:'Furniture layout plan of a 17 by 14 foot bedroom',d:()=>shell+furn+size+H(0,72,33,`6'-0"`)+V(84,153,138,`5'-9"`)+H(180,204,94,`2'-0"`)+T(138,66,`BED 7'-0" X 7'-0"`)+T(36,48,'WARDROBE')+T(138,147,'TV UNIT','',`dx="70" dy="-4"`)+T(102,190,`BEDROOM, FURNITURE LAYOUT`)},
+{n:'Ceiling',on:[3],a:'Reflected ceiling plan of the same bedroom',d:()=>shell+`<g opacity=".18">${furn}</g><g stroke="var(--grn)" stroke-width="2.5">${R(18,24,168,120)}<path stroke-dasharray="10 7" d="M${X(14)} ${Y(20)}H${X(190)}V${Y(148)}H${X(14)}Z"/>${R(196,40,8,88)}</g>`+fan+lights.map(lamp).join('')+size+H(30,78,60,`4'-0"`)+V(42,126,162,`7'-0"`)+T(102,16,'COVE LIGHT','g')+`<text class="g lg" text-anchor="middle" transform="translate(${X(200)+7} ${Y(84)})rotate(-90)">PELMET</text>`+T(102,190,'REFLECTED CEILING PLAN')},
+{n:'Electrical',on:[4,5],a:'Electrical looping plan of the same bedroom',d:()=>shell+`<g opacity=".18">${furn}</g>`+fan+`<g stroke="var(--mag)" stroke-width="2.5" stroke-dasharray="9 6">${loop(4,114,30,126,-10)+[0,1,2,4,5,6].map(i=>loop(...lights[i],...lights[i+1],-14)).join('')+loop(4,114,30,42,-6)+loop(4,114,90,84,-18)+loop(84,22,78,42,4)+loop(192,22,174,42,4)}</g>`+lights.map(lamp).join('')+size+sb(4,114,`S.B.A @ 4'-6"`,40,108)+sb(84,22,`S.B.B @ 2'-6"`,66,15)+sb(192,22,`S.B.C @ 2'-6"`,172,15)+T(102,190,'ELECTRICAL LOOPING PLAN')}];
+const SHEETS=[['Furniture layout','Plan with full dimensions, wall thicknesses, door swings and clear walking space.'],['Elevations of all four walls','Set around the room plan, with material notes.'],['Furniture details','Wardrobe, T.V. unit, bed and study table, with the sizes inside.'],['False ceiling','Plan with levels and a section, cove, pelmet, fan point and light spacing.'],['Switch board placement','Every board marked on plan with its height.'],['Electrical looping','Which switch runs which light and fan.'],['Bathroom','Fixture layout, plumbing points, drainage and tile elevations.']];
+$('list').innerHTML=SHEETS.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
+$('tabs').innerHTML=PLANS.map((p,i)=>`<button type="button" id="tab${i}">${p.n}</button>`).join('');
+const show=k=>{const p=PLANS[k];$('plan').innerHTML=`<g fill="none">${p.d()}</g>`;$('plan').setAttribute('aria-label',p.a);
+[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));[...$('list').children].forEach((l,i)=>l.classList.toggle('on',p.on.includes(i)))};
+[...$('tabs').children].forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);
+
+// free room planner
+const fi=n=>{n=Math.round(n);return Math.floor(n/12)+"'-"+(n%12)+'"'};
+const num=(i,a,b)=>Math.min(b,Math.max(a,Math.round(+$(i).value)||0));
+const room=()=>{const W=num('wf',7,40)*12+num('wi',0,11),L=num('lf',7,40)*12+num('li',0,11),[bw,bl]=$('bd').value.split(',').map(Number),wl=+$('wd').value,wdp=wl?24:0;
+const bx=wdp+(W-wdp-bw)/2,tw=Math.min(60,W-wdp),tx=bx+bw/2-tw/2;return{W,L,bw,bl,wl,wdp,bx,tw,tx,side:bx-wdp,foot:L-bl-16,over:wl&&L-wl<bl}};
+const lisp=o=>{const q=t=>'"'+t.replace(/"/g,'\\"')+'"',P=(a,b)=>`(list ${a.toFixed(1)} ${b.toFixed(1)})`,y=v=>o.L-v;
+const rect=(l,a,b,w,h)=>`  (hs-rect "${l}" ${P(a,y(b+h))} ${P(a+w,y(b))})`,txt=(a,b,h,t)=>`  (hs-text ${P(a,y(b))} ${h} ${q(t)})`,dim=(a,b,c,d,e,f)=>`  (command "_.DIMLINEAR" ${P(a,y(b))} ${P(c,y(d))} ${P(e,y(f))})`;
+const st=Math.min(24,o.side);
+return [`(defun hs-layer (n c) (command "_.-LAYER" "_M" n "_C" c n ""))`,
+`(defun hs-rect (l a b) (setvar "CLAYER" l) (command "_.PLINE" a (list (car b) (cadr a)) b (list (car a) (cadr b)) "_C"))`,
+`(defun hs-text (p h s) (entmake (list '(0 . "TEXT") '(8 . "A-ANNO") (cons 10 p) (cons 11 p) (cons 40 h) (cons 1 s) '(72 . 1) '(73 . 2))))`,
+`(defun c:HSROOM (/ os ce e1 e2)`,
+`  ; ROOM ${fi(o.W)} X ${fi(o.L)} - TYPE HSROOM TO DRAW IT AT 0,0 (UNITS: INCHES)`,
+`  (setq os (getvar "OSMODE") ce (getvar "CMDECHO"))`,
+`  (setvar "CMDECHO" 0) (setvar "OSMODE" 0)`,
+`  (setvar "LUNITS" 4) (setvar "INSUNITS" 1) (setvar "TEXTSIZE" 4.5) (setvar "PLINEWID" 0.0)`,
+`  (setvar "DIMSCALE" 1.0) (setvar "DIMTXT" 4.0) (setvar "DIMASZ" 3.0) (setvar "DIMBLK" "_ARCHTICK")`,
+`  (setvar "DIMEXO" 2.0) (setvar "DIMDLI" 6.0) (setvar "DIMLUNIT" 4) (setvar "DIMZIN" 3) (setvar "DIMTAD" 1) (setvar "DIMTIH" 0) (setvar "DIMTOH" 0)`,
+`  (hs-layer "A-WALL" "8") (hs-layer "A-FURN" "7") (hs-layer "A-CLNG" "3") (hs-layer "A-ELEC" "1")`,
+`  (hs-layer "A-PLMB" "6") (hs-layer "A-DIMS" "150") (hs-layer "A-ANNO" "4")`,
+rect('A-WALL',-9,-9,o.W+18,o.L+18),`  (setq e1 (entlast))`,rect('A-WALL',0,0,o.W,o.L),`  (setq e2 (entlast))`,
+`  (command "_.-HATCH" "_P" "SOLID" "_S" e1 e2 "" "")`,
+rect('A-FURN',o.bx,0,o.bw,o.bl),rect('A-FURN',o.bx,0,o.bw,4),...(st>=12?[rect('A-FURN',o.bx-st,0,st,18),rect('A-FURN',o.bx+o.bw,0,st,18)]:[]),
+...(o.wl?[rect('A-FURN',0,o.L-o.wl,24,o.wl)]:[]),rect('A-FURN',o.tx,o.L-16,o.tw,16),
+txt(o.bx+o.bw/2,o.bl/2,4.5,`BED ${fi(o.bw)} X ${fi(o.bl)}`),txt(o.bx+o.bw/2,o.L-8,4.5,'T.V. UNIT'),...(o.wl?[txt(12,o.L-o.wl/2,4.5,'W.R.')]:[]),txt(o.W/2,o.L+30,6,'BEDROOM - FURNITURE LAYOUT PLAN'),
+`  (setvar "CLAYER" "A-DIMS")`,dim(0,0,o.W,0,o.W/2,-24),dim(0,0,0,o.L,-24,o.L/2),dim(o.bx+o.bw,o.bl,o.W,o.bl,o.W-1,o.bl+8),dim(o.bx+o.bw/2,o.bl,o.bx+o.bw/2,o.L-16,o.bx+o.bw/2+14,o.L-30),
+`  (command "_.ZOOM" "_E")`,`  (setvar "OSMODE" os) (setvar "CMDECHO" ce)`,`  (princ "\\nROOM DRAWN. CHECK ALL SIZES ON SITE.") (princ))`,''].join('\n')};
+const planner=()=>{const o=room(),k=Math.min(500/o.W,480/o.L),ox=(640-o.W*k)/2+16,oy=(640-o.L*k)/2+8,A=v=>ox+v*k,B=v=>oy+v*k,t=9*k;
+const b=(x,y,w,h,a='')=>`<rect x="${A(x)}" y="${B(y)}" width="${Math.max(0,w*k)}" height="${Math.max(0,h*k)}" ${a}/>`,tk=(x,y)=>`M${x-6} ${y+6}L${x+6} ${y-6}`;
+const lab=(x,y,s,c='')=>`<text x="${x}" y="${y}" text-anchor="middle" class="${c}">${s}</text>`;
+const h=(x1,x2,yy,s)=>`<path stroke="var(--dim)" stroke-width="2" d="M${A(x1)} ${yy}H${A(x2)}${tk(A(x1),yy)}${tk(A(x2),yy)}"/>`+lab((A(x1)+A(x2))/2,yy-9,s,'d');
+const v=(y1,y2,xx,s)=>`<path stroke="var(--dim)" stroke-width="2" d="M${xx} ${B(y1)}V${B(y2)}${tk(xx,B(y1))}${tk(xx,B(y2))}"/><text class="d" text-anchor="middle" transform="translate(${xx-9} ${(B(y1)+B(y2))/2})rotate(-90)">${s}</text>`;
+const st=Math.min(24,o.side),cx=o.bx+o.bw/2,ok=o.side>=0&&o.foot>=0;
+$('pp').innerHTML=`<g fill="none"><path fill="var(--wall)" stroke="var(--cad)" stroke-width="2" fill-rule="evenodd" d="M${A(0)-t} ${B(0)-t}H${A(o.W)+t}V${B(o.L)+t}H${A(0)-t}ZM${A(0)} ${B(0)}V${B(o.L)}H${A(o.W)}V${B(0)}Z"/><g stroke="${ok?'var(--cad)':'var(--red)'}" stroke-width="2.5">
+${b(o.bx,0,o.bw,o.bl,'rx="5"')}<path d="M${A(o.bx)} ${B(5)}H${A(o.bx+o.bw)}M${A(o.bx)} ${B(34)}H${A(o.bx+o.bw)}"/>${(o.bw>50?[.06,.53]:[.12]).map(f=>b(o.bx+o.bw*f,10,o.bw*(o.bw>50?.41:.76),17,'rx="8"')).join('')}${st>=12?b(o.bx-st,0,st,18)+b(o.bx+o.bw,0,st,18):''}
+${o.wl?b(0,o.L-o.wl,24,o.wl)+`<path stroke-width="1.5" d="M${A(12)} ${B(o.L-o.wl)}V${B(o.L)}${Array.from({length:Math.floor(o.wl/9)},(_,i)=>`M${A(5)} ${B(o.L-o.wl+6+i*9)}L${A(19)} ${B(o.L-o.wl+4+i*9)}`).join('')}"/>`:''}${b(o.tx,o.L-16,o.tw,16)}${b(o.tx+o.tw*.15,o.L-6,o.tw*.7,3,'fill="var(--cad)"')}</g>
+${h(0,o.W,B(0)-t-18,fi(o.W))}${v(0,o.L,A(0)-t-18,fi(o.L))}${o.side>8?h(o.bx+o.bw,o.W,B(o.bl)-10,fi(o.side)):''}${o.foot>14?v(o.bl,o.L-16,A(cx),fi(o.foot)):''}
+${lab(A(cx),B(o.bl*.68),'BED','')}</g>`;
+const rows=[['Each side of the bed',o.side,24],['Bed to T.V. unit',o.foot,36]];if(o.wl)rows.push(['In front of the wardrobe',o.over?o.side:o.W-24,30]);
+$('chk2').innerHTML=rows.map(([n,g,m])=>`<li class="${g<m?'bad':''}"><span>${n}</span><b>${g<0?'0\'-0"':fi(g)}</b><small>Aim for ${fi(m)} or more</small><i>${g<0?'Does not fit':g<m?'Tight':'Comfortable'}</i></li>`).join('');
+$('code').value=ok?lisp(o):'; THIS FURNITURE DOES NOT FIT THE ROOM. CHANGE THE SIZES FIRST.';$('lsp').disabled=!ok;$('lsp').style.opacity=ok?1:.5;
+$('roomwa').href='https://wa.me/'+STUDIO.whatsapp+'?text='+encodeURIComponent(`Hello Harpreet, please draw a free draft sheet for this bedroom.\nRoom: ${fi(o.W)} x ${fi(o.L)}\nBed: ${fi(o.bw)} x ${fi(o.bl)}\nWardrobe: ${o.wl?fi(o.wl)+' long':'none'}`)};
+for(const i of['wf','wi','lf','li','bd','wd'])$(i).addEventListener('input',planner);planner();
+$('lsp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').value);$('lmsg').textContent='Copied. Paste it in the AutoCAD command line, press Enter, then type HSROOM.'}catch{document.querySelector('#planner details').open=true;$('code').focus();$('code').select();$('lmsg').textContent='Copy the selected script below.'}});
+$('navwa').href='https://wa.me/'+STUDIO.whatsapp+'?text='+encodeURIComponent('Hello Harpreet, I need 2D drawings for a project.');
+window.hsFallback=()=>{const st=$('stage3');st.innerHTML='<svg class="c plan" viewBox="0 0 760 668" style="background:var(--sheet);border-radius:4px"><g fill="none">'+PLANS[0].d()+'</g></svg>'};
+
+// rooms, drawn at 2.5 units to the inch
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const ROOMS=[
+{n:'Drawing room and dining',k:['Furniture layout with full dimensions','T.V. unit, wall panel and laminate details','False ceiling with levels and section'],
+s:`<path fill="#e9b9a5" d="M0 0H600V300H0Z"/><path fill="#f7ede6" d="M0 0H600V26H0Z"/><path fill="#ffe9b8" opacity=".6" d="M0 26H600V50H0Z"/>
+<path fill="#965a34" d="M130 26H430V262H130Z"/><path stroke="#7a4526" stroke-width="4" d="${rep(19,i=>`M${145+i*15} 26V262`)}"/><path fill="#fff0c4" d="M124 26H130V262H124ZM430 26H436V262H430Z"/>
+<path fill="#1d1a1c" d="M205 143H355V227H205Z" transform="translate(0 -15)"/><path fill="#33404a" d="M210 133H290L240 207H210Z"/><path fill="#fbf4ee" d="M90 232H470V262H90Z"/><path fill="#d9c5bb" d="M90 256H470V262H90ZM215 232H218V256H215ZM342 232H345V256H342Z"/>
+<path fill="#00656f" d="M470 60H570V68H470ZM470 118H570V126H470ZM470 176H570V184H470Z"/><path fill="#b23a26" d="M480 82H490V118H480ZM503 78H512V118H503ZM540 146H552V176H540Z"/><path fill="#fbf4ee" d="M491 86H502V118H491ZM526 152H538V176H526ZM520 40H548V60H520Z"/><circle cx="492" cy="160" r="16" fill="#f0cf97"/>
+<path fill="#8f2b1d" d="M0 290H600V300H0Z"/><path fill="#a93a29" d="M0 286H600V291H0Z"/><path fill="#fbf4ee" d="M28 250H78L70 288H36Z"/><path fill="none" stroke="#3c7a45" stroke-width="7" stroke-linecap="round" d="M53 250V140M53 220Q24 200 20 160M53 220Q84 196 88 158M53 180Q36 160 34 122M53 176Q72 150 74 116"/>`},
+{n:'Bathroom',k:['Fixture layout','Plumbing points and drainage','Tile elevations'],
+s:`<path fill="#f7ede6" d="M0 0H600V300H0Z"/><path fill="#5ba3a8" d="M390 0H600V300H390Z"/><path stroke="#e6cfc4" stroke-width="2" d="M0 60H390M0 120H390M0 180H390M0 240H390M97 0V290M195 0V290M292 0V290"/><path stroke="#478f95" stroke-width="2" d="${rep(9,i=>`M390 ${32*i+16}H600`)+rep(9,i=>`M${400+i*24} 0V290`)}"/>
+<circle cx="110" cy="112" r="68" fill="#ffe9b8"/><circle cx="110" cy="112" r="60" fill="#d7e6e8"/><path fill="#eef6f7" d="M74 160L140 62A60 60 0 0 1 158 76L96 170A60 60 0 0 1 74 160Z"/>
+<path fill="#3a2a26" d="M30 205H200V215H30Z"/><path fill="#a8693f" d="M38 215H192V255H38Z"/><path stroke="#6e3c20" stroke-width="3" d="M115 215V255"/><path fill="#fff" stroke="#d5c3ba" stroke-width="2" d="M70 184H150Q146 205 130 205H90Q74 205 70 184Z"/><path fill="none" stroke="#b98b3e" stroke-width="6" stroke-linecap="round" d="M160 205V170H138"/>
+<path fill="#fff" stroke="#d5c3ba" stroke-width="2" d="M262 206H338V216Q338 262 316 270H284Q262 262 262 216Z"/><path fill="#ead9cf" d="M260 200H340V209H260Z"/><path fill="#b98b3e" d="M284 146H316V164H284Z"/>
+<path fill="#d7ecee" opacity=".5" d="M386 20H394V290H386Z"/><path fill="none" stroke="#b98b3e" stroke-width="6" stroke-linecap="round" d="M560 185V54H506"/><path fill="#b98b3e" d="M480 54H532V62H480ZM548 178H572V194H548Z"/><path stroke="#eef6f7" stroke-width="2" stroke-dasharray="9 8" d="M488 68V270M500 68V270M512 68V270M524 68V270"/>
+<path fill="#fff0c4" d="M414 128H470V172H414Z"/><path fill="#b23a26" d="M424 144H434V170H424Z"/><path fill="#fbf4ee" d="M440 138H450V170H440Z"/><path fill="#6b615d" d="M0 290H600V300H0Z"/><path fill="#2a2523" d="M494 288H526V293H494Z"/>`},
+{n:'Study table and storage',k:['Plan, elevation and section','Shelf and drawer sizes','Socket and light points above the table'],
+s:`<path fill="#f0c6b5" d="M0 0H600V300H0Z"/><path fill="#fbf4ee" d="M30 40H180V210H30Z"/><path fill="#bfe0ea" d="M40 50H100V200H40ZM110 50H170V200H110Z"/><path fill="#7fb287" d="M40 200V160Q60 136 84 156Q94 150 100 158V200ZM110 200V150Q132 132 150 152Q162 148 170 158V200Z"/><path fill="#fff4dc" opacity=".45" d="M180 50L330 290H220L180 210Z"/>
+<path fill="#a8693f" d="M250 146H560V155H250ZM250 84H560V93H250Z"/><path fill="#fff0c4" d="M250 155H560V158H250Z"/>${[['#00656f',262,40],['#b23a26',274,46],['#fbf4ee',288,38],['#f0cf97',300,44],['#00656f',314,34],['#8f2b1d',420,42],['#fbf4ee',433,36],['#00656f',446,46]].map(b=>`<path fill="${b[0]}" d="M${b[1]} ${146-b[2]}h11v${b[2]}h-11z"/>`).join('')}<path fill="#fbf4ee" d="M500 58H536V84H500Z"/><path stroke="#3c7a45" stroke-width="5" stroke-linecap="round" d="M518 58V28M518 52L500 34M518 52L536 32"/>
+<path fill="#965a34" d="M230 215H580V226H230Z"/><path fill="#00656f" d="M480 226H572V290H480Z"/><path stroke="#004b53" stroke-width="3" d="M480 247H572M480 268H572"/><path fill="#7a4526" d="M238 226H248V290H238Z"/>
+<path fill="#2a2523" d="M330 168H418V212H330Z"/><path fill="#d7e6e8" d="M335 173H413V207H335Z"/><path fill="#aeb6ba" d="M322 210H426V215H322Z"/><path fill="none" stroke="#b23a26" stroke-width="6" stroke-linecap="round" d="M270 214V184L296 168"/><path fill="#b23a26" d="M288 158L312 172L300 186L280 174Z"/>
+<path fill="#b23a26" d="M346 190H410Q418 190 416 200L410 246H346L340 200Q338 190 346 190Z"/><path fill="#8f2b1d" d="M340 246H416V256H340Z"/><path stroke="#3a2a26" stroke-width="6" stroke-linecap="round" d="M378 256V276M350 288L378 276L406 288"/><path fill="#8f2b1d" d="M0 290H600V300H0Z"/>`}];
+$('cards').innerHTML=ROOMS.map(r=>`<article><svg viewBox="${r.v||'0 0 600 300'}" role="img" aria-label="${r.n} illustration">${r.s}</svg><h3>${r.n}</h3><ul>${r.k.map(k=>`<li>${k}</li>`).join('')}</ul></article>`).join('');
+$('steps').innerHTML=[['Send','You send the plan, 3D views and a sample drawing you like.','I ask about anything missing before I start.'],['Free draft sheet','I draw one sheet in your style, so you can see my work first.','You decide after seeing it.'],['Drawings','Sheets come room by room, so you can check as I continue.','You send corrections for a sheet in one list.'],['Final set','I finish the corrections and check the sheets against each other.','You get the full set in PDF, with your title block.']].map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p><p>${s[2]}</p></li>`).join('');
+
+// enquiry
+$('chk').innerHTML=['Full set','Furniture details','Elevations','Ceiling','Switch boards','Looping','Bathroom'].map(r=>`<label><input type="checkbox" id="r-${r.split(' ')[0].toLowerCase()}" value="${r}">${r}</label>`).join('');
+const brief=()=>{const v=i=>$(i).value.trim(),rs=[...$('chk').querySelectorAll('input:checked')].map(e=>e.value).join(', ');
+const t=['Hello Harpreet, I need 2D drawings for a project.',v('nm')&&'Name: '+v('nm'),v('firm')&&'Studio: '+v('firm'),'Project: '+v('home')+(v('city')?', '+v('city'):'')+(v('area')?', '+v('area')+' sq ft carpet area':''),'Ready: '+v('stage'),rs&&'Drawings: '+rs,v('ph')&&'Phone: '+v('ph'),v('more')&&'Notes: '+v('more')].filter(Boolean).join('\n');
+$('out').value=t;if(STUDIO.whatsapp){$('wa').hidden=false;$('wa').href='https://wa.me/'+STUDIO.whatsapp+'?text='+encodeURIComponent(t)}};
+$('f').addEventListener('input',brief);$('f').addEventListener('change',brief);brief();
+$('f').addEventListener('submit',async e=>{e.preventDefault();brief();try{await navigator.clipboard.writeText($('out').value);$('msg').textContent='Copied. Paste it into a message to me.'}catch{$('out').focus();$('out').select();$('msg').textContent='Select the message above and copy it.'}});
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+/* 3D bedroom that flattens into its plan. Units: feet. x = along bed wall, z = towards the T.V. wall */
+const cv=document.getElementById('room'),sl=document.getElementById('morph');
+let rd=null;try{rd=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){}
+if(!rd)window.hsFallback();else{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,C=h=>new THREE.Color(h);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,5,200),root=new THREE.Group();sc.add(root);
+rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;
+const amb=new THREE.HemisphereLight('#fff6ec','#d9a996',.72),sun=new THREE.DirectionalLight('#fff1dc',.5);sun.position.set(20,24,20);sun.target.position.set(8,0,6);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0008;sun.shadow.radius=4;
+const g1=new THREE.PointLight('#ffd89a',.5,9),g2=g1.clone();g1.position.set(5.5,4.6,1.6);g2.position.set(14.5,4.6,1.6);sc.add(amb,sun,sun.target,g1,g2);
+const items=[],lm=new THREE.LineBasicMaterial({color:'#fff',transparent:true,opacity:0}),dm=new THREE.LineBasicMaterial({color:'#ffd9c9',transparent:true,opacity:0});
+const put=(geo,x,y,z,col,o={})=>{const m=new THREE.MeshLambertMaterial({color:col,transparent:!!o.soft,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+ const e=new THREE.Mesh(geo,m);e.position.set(x,y,z);e.castShadow=!o.flat;e.receiveShadow=true;root.add(e);items.push({m,c:C(col),soft:o.soft,wall:o.wall,glow:o.glow,e});return e};
+// box from its min corner; edges become the plan linework
+const box=(x,y,z,w,h,d,col,o={})=>{const g=o.r?round(w,h,d,o.r):new THREE.BoxGeometry(w,h,d),e=put(g,x+w/2,y+h/2,z+d/2,col,o);
+ if(!o.soft&&!o.noline){const l=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),lm);l.position.copy(e.position);root.add(l)}return e};
+const round=(w,h,d,r)=>{r=Math.min(r,h/2-.01,w/2-.01,d/2-.01);const s=new THREE.Shape(),a=w/2-r,b=d/2-r,q=Math.min(r*1.6,a,b);
+ s.moveTo(-a+q,-b);s.lineTo(a-q,-b);s.quadraticCurveTo(a,-b,a,-b+q);s.lineTo(a,b-q);s.quadraticCurveTo(a,b,a-q,b);s.lineTo(-a+q,b);s.quadraticCurveTo(-a,b,-a,b-q);s.lineTo(-a,-b+q);s.quadraticCurveTo(-a,-b,-a+q,-b);
+ const g=new THREE.ExtrudeGeometry(s,{depth:h-2*r,bevelEnabled:true,bevelThickness:r,bevelSize:r,bevelSegments:4,curveSegments:6});g.translate(0,0,-(h-2*r)/2);g.rotateX(Math.PI/2);return g};
+const T=.75,PL='#e9b9a5',TK='#a8693f',TK2='#8a5230',PE='#00737d',OX='#b23a26',CR='#fbf4ee';
+box(0,-.3,0,17,.3,14,'#d9a183',{noline:1,flat:1});for(let i=1;i<12;i++)box(0,.001,i*14/12,17,.012,.03,'#bd8468',{soft:1,flat:1});
+// walls: bed wall, window wall, and low cut walls in front
+box(-T,0,-T,17+2*T,9,T,PL,{wall:1});
+box(-T,0,0,T,9,1.3,PL,{wall:1});box(-T,0,1.3,T,2.6,4.4,PL,{wall:1,win:1});box(-T,7.4,1.3,T,1.6,4.4,PL,{soft:1});box(-T,0,5.7,T,9,8.3,PL,{wall:1});
+box(-.5,2.6,1.3,.12,4.8,4.4,'#cfe9ef',{soft:1,flat:1});box(-.6,2.6,3.42,.3,4.8,.14,CR,{soft:1});box(-.6,4.9,1.3,.3,.14,4.4,CR,{soft:1});
+box(17,0,-T,T,.35,14+2*T,'#c98f79',{wall:1});box(-T,0,14,14.1+T,.35,T,'#c98f79',{wall:1});box(17,0,14,T,.35,T,'#c98f79',{wall:1});
+// ceiling cove along the two tall walls
+box(0,8.5,0,17,.5,1.1,CR,{soft:1});box(0,8.5,1.1,1.1,.5,12.9,CR,{soft:1});box(0,8.42,.75,17,.07,.25,'#fff0c4',{soft:1,glow:1,flat:1});box(.75,8.42,1,.25,.07,13,'#fff0c4',{soft:1,glow:1,flat:1});
+// curtains
+for(let i=0;i<5;i++)for(const z of[.75,5.35])put(new THREE.CylinderGeometry(.13,.15,8.2,10),.32,4.15,z+i*.2,CR,{soft:1});
+// slatted panel behind the bed
+box(4.2,0,0,11.6,8.4,.1,TK2,{soft:1});for(let i=0;i<29;i++)box(4.25+i*.4,0,.1,.26,8.4,.12,TK,{soft:1});
+box(5.2,.02,4.6,9.6,.06,5.2,'#f0cbb8',{soft:1,flat:1});box(5.5,.04,4.9,9,.06,4.6,'#fbe9df',{soft:1,flat:1});
+// bed 7' x 7'
+box(6.5,0,.2,7,1.05,6.8,TK2);box(6.5,1.05,.7,7,.85,6.25,CR,{r:.2,noline:1});box(6.42,1.2,3,7.16,.86,4.05,OX,{r:.2});box(6.4,1.25,3,7.2,.88,.5,'#f0cf97',{soft:1,r:.15});
+for(let i=0;i<4;i++)box(6.5+i*1.75,.9,.2,1.72,3.2,.45,PE,{r:.16,soft:1});
+for(const i of[0,1]){box(6.85+i*3.4,1.85,.75,2.9,.75,1.5,'#fff',{r:.33});box(7.5+i*3.4,1.95,1.7,1.7,.9,.7,i?'#f0cf97':PE,{r:.3,soft:1})}
+// side tables, pendants
+for(const a of[4.5,13.5]){box(a,.4,.2,2,1.4,1.5,TK);box(a+.08,.95,1.7,1.84,.05,.03,'#5e341c',{soft:1});box(a+.7,1.15,1.7,.6,.08,.08,'#f0cf97',{soft:1});
+ put(new THREE.CylinderGeometry(.02,.02,3.4,6),a+1,6.8,.95,'#4a2a1c',{soft:1});put(new THREE.CylinderGeometry(.22,.5,.75,24),a+1,4.8,.95,PE,{soft:1});put(new THREE.SphereGeometry(.24,16,12),a+1,4.45,.95,'#fff3cf',{soft:1,glow:1})}
+box(4.8,1.8,.6,.9,.14,.65,OX,{soft:1});box(4.85,1.94,.62,.8,.12,.6,CR,{soft:1});
+// wardrobe 6' x 2' with loft
+box(0,0,7.8,2,7,6,TK);box(0,7.02,7.8,2,1.45,6,TK2,{noline:1});for(let i=1;i<4;i++)box(1.98,.25,7.8+i*1.5,.04,8.2,.04,'#5e341c',{soft:1});for(const z of[9.15,9.45,12.15,12.45])box(2,3,z-.04,.1,1.7,.08,'#f0cf97',{soft:1});
+// T.V. unit and door
+box(7,.3,12.65,6,1.05,1.35,CR);box(7,0,12.8,6,.3,1.1,TK2,{soft:1});box(8.95,.35,12.63,.05,.95,.03,'#c9a897',{soft:1});box(10.95,.35,12.63,.05,.95,.03,'#c9a897',{soft:1});box(7.5,1.35,13,.9,.16,.6,PE,{soft:1});
+put(new THREE.CylinderGeometry(.22,.16,.5,16),12.3,1.6,13.3,OX,{soft:1});
+// plant
+put(new THREE.CylinderGeometry(.55,.42,1.1,20),16.1,.55,2.7,CR,{soft:1});for(let i=0;i<11;i++){const e=put(new THREE.SphereGeometry(.5,12,8),16.1+Math.cos(i*2.4)*.5,2+i*.2,2.7+Math.sin(i*2.4)*.5,i%2?'#3c7a45':'#4f9159',{soft:1});e.scale.set(.42,1.25,.2);e.rotation.set(Math.sin(i*2.4)*.6,-i*2.4,-Math.cos(i*2.4)*.6)}
+// drawing-only linework and dimensions, on the floor
+const flat=new THREE.Group();sc.add(flat);const seg=(pts,mat)=>{const g=new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(p[0],.16,p[1])));flat.add(new THREE.LineSegments(g,mat))};
+const arc=[];for(let i=0;i<24;i++){const f=a=>[14.1+2.9*Math.cos(a),14-2.9*Math.sin(a)];arc.push(f(i/24*Math.PI/2),f((i+1)/24*Math.PI/2))}arc.push([14.1,14],[14.1,11.1]);seg(arc,lm);
+seg([[-T/2,1.3],[-T/2,5.7],[6.5,.7],[13.5,.7],[1,7.8],[1,13.8],...Array.from({length:14},(_,i)=>[[.4,8.1+i*.4],[1.6,8.3+i*.4]]).flat()],lm);
+const D=(a,b)=>{const v=a[0]===b[0],k=.22;seg([a,b,[a[0]-k,a[1]+k],[a[0]+k,a[1]-k],[b[0]-k,b[1]+k],[b[0]+k,b[1]-k]],dm);return v};
+D([0,-1.9],[17,-1.9]);D([-1.9,0],[-1.9,14]);D([10,7.1],[10,12.65]);D([13.5,8],[17,8]);
+const tm=[],word=(t,x,z,size,rot,col)=>{const c=document.createElement('canvas'),k=c.getContext('2d'),f='600 72px "Anek Latin",sans-serif';k.font=f;c.width=k.measureText(t).width+20;c.height=92;k.font=f;k.fillStyle=col;k.textBaseline='middle';k.fillText(t,10,48);
+ const x2=new THREE.CanvasTexture(c);x2.minFilter=THREE.LinearFilter;x2.anisotropy=8;const m=new THREE.MeshBasicMaterial({map:x2,transparent:true,opacity:0,depthTest:false}),p=new THREE.Mesh(new THREE.PlaneGeometry(c.width/92*size,size),m);p.rotation.set(-Math.PI/2,0,rot||0);p.position.set(x,.2,z);flat.add(p);tm.push(m)};
+const words=()=>{word("17'-0\"",8.5,-2.5,1.1,0,'#ffd9c9');word("14'-0\"",-2.5,7,1.1,Math.PI/2,'#ffd9c9');word("5'-7\"",9.4,9.9,.9,Math.PI/2,'#ffd9c9');word("3'-6\"",15.25,7.45,.9,0,'#ffd9c9');word("BED 7'-0\" X 7'-0\"",10,4.9,.85,0,'#fff');word('T.V. UNIT',10,13.35,.75,0,'#fff');word('W.R.',2.9,10.8,.8,Math.PI/2,'#fff')};
+const ss=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)},mix=(a,b,t)=>a+(b-a)*t;
+let turn=0,p=0,queued=false;const tmp=new THREE.Color(),bg=new THREE.Color(),pink=C('#e9b9a5');
+const draw=()=>{queued=false;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const pr=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.floor(w*pr)||cv.height!==Math.floor(h*pr)){rd.setPixelRatio(pr);rd.setSize(w,h,false)}
+ const m=(getComputedStyle(cv.closest('.hero')).backgroundColor.match(/[\d.]+/g)||[143,43,29]).map(Number);bg.setRGB(m[0]/255,m[1]/255,m[2]/255);
+ const col=ss(.05,.6,p),fl=ss(.3,.95,p),ln=ss(.1,.5,p),tx=ss(.82,1,p),asp=w/h;
+ for(const o of items){const goal=o.wall?pink:bg;o.m.color.copy(o.c).multiplyScalar(1-col);tmp.copy(goal).multiplyScalar(col);if(o.glow)tmp.add(new THREE.Color(o.c).multiplyScalar(.85*(1-col)));o.m.emissive.copy(tmp);if(o.soft){o.m.opacity=1-ss(.25,.6,p);o.e.visible=o.m.opacity>.01}}
+ lm.opacity=ln;dm.opacity=tx;tm.forEach(x=>x.opacity=tx);flat.visible=tx>0;root.scale.y=mix(1,.012,fl);g1.intensity=g2.intensity=.5*(1-col);
+ const cp=ss(.2,1,p),el=mix(27,89.9,cp)*Math.PI/180,az=mix(38+turn,0,cp)*Math.PI/180,tan=Math.tan(14*Math.PI/180);
+ const dist=(mix(Math.max(19.6,26.5/asp),Math.max(19.6,22.6/asp),cp)+4.5*Math.sin(Math.PI*cp))/(2*tan)+mix(3,0,cp),cx=mix(8.1,7.9,cp),cy=mix(2.7,0,cp),cz=mix(6.6,6.2,cp);
+ cam.aspect=asp;cam.updateProjectionMatrix();cam.position.set(cx+dist*Math.cos(el)*Math.sin(az),cy+dist*Math.sin(el),cz+dist*Math.cos(el)*Math.cos(az));cam.lookAt(cx,cy,cz);rd.render(sc,cam)};
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
+let auto=0;const stop=()=>{auto++};
+const play=(from,to,ms,then)=>{const id=++auto,t0=performance.now();const f=t=>{if(id!==auto)return;const k=Math.min(1,(t-t0)/ms),e=k*k*(3-2*k);p=from+(to-from)*e;sl.value=p*100;ask();k<1?requestAnimationFrame(f):then&&then()};requestAnimationFrame(f)};
+sl.addEventListener('input',()=>{stop();p=sl.value/100;ask()});
+let dn=null;cv.addEventListener('pointerdown',e=>{stop();dn=[e.clientX,turn];try{cv.setPointerCapture(e.pointerId)}catch{}});cv.addEventListener('pointermove',e=>{if(dn){turn=Math.max(-30,Math.min(42,dn[1]-(e.clientX-dn[0])*.25));ask()}});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>dn=null);
+const sz=new ResizeObserver(ask);sz.observe(cv);const th=new MutationObserver(ask);th.observe(document.documentElement,{attributes:true});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',ask);
+const ready=document.fonts?Promise.race([document.fonts.load('600 72px "Anek Latin"'),new Promise(r=>setTimeout(r,1500))]):Promise.resolve();
+draw();ready.catch(()=>{}).then(()=>{words();ask();const id=auto;if(!calm)setTimeout(()=>{if(id===auto&&+sl.value===0)play(0,1,3600,()=>{const j=auto;setTimeout(()=>{if(j===auto)play(1,0,2800)},2600)})},1400)});
+}}</script>
+</body></html>
